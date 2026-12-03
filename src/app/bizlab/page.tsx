@@ -15,9 +15,9 @@ const SEMESTERS = [
     term: '2026년 2학기',
     theme: '소비자 디지털 트윈과 AI 에이전트 평가',
     work: [
-      '콘텐츠 소재 탐색과 제작 과정을 연결하고 네 가지 에이전트의 체험 과제 설계',
-      '99명의 사전 응답과 체험 후 평가를 수집해 개인별 디지털 트윈의 예측과 비교',
-      '자기소개서 작성 웹 시제품 개발과 콘텐츠 협업 모바일 화면 설계',
+      '3팀 · 네 에이전트를 체험한 소비자의 만족도와 디지털 트윈의 예측을 비교',
+      '1팀 · 채용 공고와 지원자 경험을 연결해 자기소개서를 쓰는 웹 시제품 개발',
+      '2팀 · 콘텐츠 제작자의 제안과 촬영 조건을 비교하는 모바일 화면 설계',
     ],
     output: '응답 시스템, 에이전트 시제품, 실측 및 예측 비교표, 학생 기말 발표자료',
     detail: [
@@ -165,7 +165,7 @@ export default function BizLabPage() {
       </section>
 
       <section id="projects" className="mx-auto mt-10 max-w-[820px]">
-        <p className="font-mono text-sm font-semibold text-accent">2026년 2학기 · 소비자 디지털 트윈</p>
+        <p className="font-mono text-sm font-semibold text-accent">2026년 2학기 · 3팀 소비자 디지털 트윈</p>
         <h2 className="mt-2 text-2xl font-bold leading-tight text-text sm:text-3xl">
           디지털 트윈은 사람의 AI 에이전트 평가를 재현할 수 있는가?
         </h2>
@@ -183,12 +183,15 @@ export default function BizLabPage() {
           <figcaption className="mt-2 text-sm text-subtext">학생 기말 발표자료 13쪽 · 직접 사용한 참여자 49명, 사용 영상을 본 참여자 50명</figcaption>
         </figure>
         <p className="mt-4 font-serif leading-[1.85] text-subtext">
-          팀은 평균뿐 아니라 낮은 평가를 따로 살폈습니다. 사람이 7점 중 1~3점을 준 문항별 평가 189건 가운데,
+          쇼핑몰 이미지 제작 과정을 본 한 참여자는 만족도에 7점을 줬고, 그 사람의 트윈은 4점을 예측했습니다.
+          팀은 별도 분석에서 낮은 평가도 살폈습니다. 사람이 7점 중 1~3점을 준 문항별 평가 189건 가운데,
           가장 많은 사전 정보를 받은 트윈이 3.5점 미만으로 예측한 것은 단 1건이었습니다.
           서비스의 불편을 찾으려면 누구의 어떤 응답에서 예측이 빗나갔는지도 확인해야 한다는 결과입니다.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a href="/bizlab/2026-2.html" className="rounded-lg bg-accent px-4 py-2 font-semibold text-white">2026년 2학기 학생 프로젝트</a>
+          <a href="/bizlab/2026-2.html#engine" className="rounded-lg bg-accent px-4 py-2 font-semibold text-white">네 에이전트의 화면과 결과물</a>
+          <a href="/bizlab/2026-2.html#comparison" className="rounded-lg border border-border px-4 py-2 font-semibold text-text">사람과 트윈의 점수 비교</a>
+          <a href="/bizlab/2026-2.html" className="rounded-lg border border-border px-4 py-2 font-semibold text-text">2학기 팀별 프로젝트</a>
           <a href="/bizlab/2026-1.html" className="rounded-lg border border-border px-4 py-2 font-semibold text-text">2026년 1학기 AI 집단면접</a>
           <a href="/bizlab/application.html" className="rounded-lg border border-border px-4 py-2 font-semibold text-text">2027년 1학기 모집 안내</a>
         </div>

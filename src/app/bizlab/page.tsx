@@ -6,11 +6,25 @@ import SemesterAccordion from '@/components/bizlab/SemesterAccordion'
 export const metadata: Metadata = {
   title: '비즈랩',
   description:
-    '한양대학교 경영대학 비즈랩(Hanyang Business Lab)의 빅데이터마케팅 랩 운영 기록. 2023년 1학기부터 7개 학기 동안 학부생이 수행한 데이터 분석과 서비스 개발 과제를 정리했습니다.',
+    '한양대학교 경영대학 비즈랩(Hanyang Business Lab)의 빅데이터마케팅 랩 운영 기록. 2026년 2학기에는 네 AI 에이전트를 평가한 99명의 응답으로 소비자 디지털 트윈을 검증했습니다. 학기별 학생 발표자료와 시제품을 소개합니다.',
   alternates: { canonical: '/bizlab' },
 }
 
 const SEMESTERS = [
+  {
+    term: '2026년 2학기',
+    theme: '소비자 디지털 트윈과 AI 에이전트 평가',
+    work: [
+      '콘텐츠 소재 탐색과 제작 과정을 연결하고 네 가지 에이전트의 체험 과제 설계',
+      '99명의 사전 응답과 체험 후 평가를 수집해 개인별 디지털 트윈의 예측과 비교',
+      '자기소개서 작성 웹 시제품 개발과 콘텐츠 협업 모바일 화면 설계',
+    ],
+    output: '응답 시스템, 에이전트 시제품, 실측 및 예측 비교표, 학생 기말 발표자료',
+    detail: [
+      { label: '데이터 수집', body: '카드뉴스 21명과 트렌드 분석 28명은 직접 사용하고, 쇼핑몰 이미지 25명과 캐릭터 숏폼 25명은 시연 영상을 보고 평가했습니다.' },
+      { label: '모델 검증', body: '사람이 실제로 준 점수를 따로 보관하고 언어 모델에 성격, AI 활용, 과거 경험을 단계적으로 더해 같은 문항의 점수를 예측했습니다.' },
+    ],
+  },
   {
     term: '2026년 1학기',
     theme: '멀티에이전트 표적집단면접(FGI) 시스템',
@@ -127,20 +141,11 @@ const SEMESTERS = [
 
 const AWARDS = [
   {
-    year: '2025',
+    year: '학생 프로젝트',
     name: '창업경진대회 우수상',
     detail: '비즈랩 과제로 만든 AI 표적집단면접 서비스로 수상했습니다.',
   },
 ]
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="rounded-xl border border-border bg-surface px-4 py-5 text-center">
-      <p className="font-mono text-2xl font-bold text-accent">{value}</p>
-      <p className="mt-1 text-xs text-subtext">{label}</p>
-    </div>
-  )
-}
 
 export default function BizLabPage() {
   return (
@@ -151,27 +156,41 @@ export default function BizLabPage() {
       <section className="mx-auto max-w-[720px]">
         <p className="font-mono text-sm uppercase tracking-widest text-accent">BizLab</p>
         <h1 className="mt-3 text-3xl font-bold leading-tight text-text sm:text-4xl">
-          한 학기를 통째로 쓰는 연구실 수업
+          소비자에게 묻고, 행동을 관찰해 그 사람의 AI를 만듭니다
         </h1>
-        <div className="mt-6 space-y-5 font-serif text-base leading-[1.9] text-subtext">
-          <p>
-            한양대학교 경영대학 비즈랩은 선발된 학부생이 한 학기 동안 연구실에 들어와 실제
-            과제를 수행하는 제도입니다. 수강생은 9학점을 받고, 팀은 4명에서 5명으로 짜이며, 학기
-            중에는 경영대학 3층 실습실에 주 2회 이상 나옵니다. 2026년 1학기 기준으로 아홉 개
-            연구실이 참여하고 있고, 빅데이터마케팅 랩은 그중 하나입니다.
-          </p>
-          <p>
-            이 연구실은 2023년 1학기부터 2026년 1학기까지 7개 학기를 운영했습니다. 학생이 맡은 일은
-            학기마다 달라졌습니다. 초기에는 행정동 인구와 상권 자료를 다뤘고, 최근에는 AI 에이전트가
-            사람을 인터뷰하는 시스템을 만들었습니다.
-          </p>
-        </div>
+        <p className="mt-5 font-serif text-base leading-[1.9] text-subtext">
+          한양대학교 경영대학 비즈랩에서 학부생들은 한 학기 동안 팀을 이루어 마케팅 문제를 연구합니다.
+          설문과 행동 기록으로 그 사람의 판단을 모사하는 AI인 소비자 디지털 트윈을 만들고, 실제 사람과 결과를 비교합니다.
+        </p>
+      </section>
 
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat value="7" label="운영 학기" />
-          <Stat value="9" label="학점" />
-          <Stat value="4–5" label="팀 인원" />
-          <Stat value="1" label="창업경진대회 수상" />
+      <section id="projects" className="mx-auto mt-10 max-w-[820px]">
+        <p className="font-mono text-sm font-semibold text-accent">2026년 2학기 · 소비자 디지털 트윈</p>
+        <h2 className="mt-2 text-2xl font-bold leading-tight text-text sm:text-3xl">
+          디지털 트윈은 사람의 AI 에이전트 평가를 재현할 수 있는가?
+        </h2>
+        <p className="mt-4 font-serif leading-[1.85] text-subtext">
+          학생들은 온라인 게시물에서 콘텐츠 소재를 찾고 제작 과정을 연결하는 에이전트를 개발했습니다.
+          99명이 카드뉴스·트렌드 분석 에이전트를 직접 사용하거나 쇼핑몰 이미지·캐릭터 숏폼 에이전트의
+          사용 영상을 보고 평가했습니다. 학생들은 개인별 사전 응답을 언어 모델에 주고, 같은 사람이
+          결과물의 품질과 사용 경험에 몇 점을 줄지 예측했습니다.
+        </p>
+        <figure className="mt-5">
+          <a href="/bizlab/2026-2.html#collect" aria-label="학생들의 데이터 수집 방법 자세히 보기">
+            <img src="/bizlab/fall-study.jpg" width="960" height="540"
+              className="h-auto w-full rounded-lg border border-border" alt="네 에이전트의 체험 방식과 참여 인원을 정리한 학생 기말 발표자료" />
+          </a>
+          <figcaption className="mt-2 text-sm text-subtext">학생 기말 발표자료 13쪽 · 직접 사용한 참여자 49명, 사용 영상을 본 참여자 50명</figcaption>
+        </figure>
+        <p className="mt-4 font-serif leading-[1.85] text-subtext">
+          팀은 평균뿐 아니라 낮은 평가를 따로 살폈습니다. 사람이 7점 중 1~3점을 준 문항별 평가 189건 가운데,
+          가장 많은 사전 정보를 받은 트윈이 3.5점 미만으로 예측한 것은 단 1건이었습니다.
+          서비스의 불편을 찾으려면 누구의 어떤 응답에서 예측이 빗나갔는지도 확인해야 한다는 결과입니다.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href="/bizlab/2026-2.html" className="rounded-lg bg-accent px-4 py-2 font-semibold text-white">2026년 2학기 학생 프로젝트</a>
+          <a href="/bizlab/2026-1.html" className="rounded-lg border border-border px-4 py-2 font-semibold text-text">2026년 1학기 AI 집단면접</a>
+          <a href="/bizlab/application.html" className="rounded-lg border border-border px-4 py-2 font-semibold text-text">2027년 1학기 모집 안내</a>
         </div>
       </section>
 

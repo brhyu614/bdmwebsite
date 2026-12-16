@@ -64,10 +64,8 @@ export default function HomePage() {
             <Link className={jump} href="/research/digital-twin">디지털 트윈 연구 보기 →</Link>
           </article>
           <article className="border-t-2 border-teal-800 pt-5">
-            <h3 className="text-2xl font-bold">유통 채널별 수요 예측</h3>
-            <p className={detail}>XGBoost는 앞선 모형의 예측 오차를 줄이는 방향으로 결정 트리를 순차적으로 학습합니다. 슈퍼마켓 284개 매장의 판매 자료로 온라인과 오프라인에서 어떤 단위로 수요를 예측하는 것이 효과적인지 분석했습니다.</p>
-            <p className="mt-5 border-l-2 border-teal-700 pl-4"><strong className="text-3xl">0.983</strong><span className="ml-3">온라인 채널 매출 예측의 결정계수(R²)</span></p>
-            <p className="mt-2 text-sm text-slate-600">결정계수는 매출을 평균값으로 예측했을 때와 비교해 모형이 제곱오차를 얼마나 줄였는지 나타냅니다.</p>
+            <h3 className="text-2xl font-bold">온라인과 매장에서는 어떤 구매 기록이 유용할까</h3>
+            <p className={detail}>국내 슈퍼마켓 자료를 분석한 결과, 온라인 매출을 예측할 때는 유제품 같은 넓은 상품군의 구매 기록이, 매장 매출을 예측할 때는 크림치즈 같은 더 세분된 상품군의 구매 기록이 유용했습니다.</p>
             <Link className={jump} href="/projects/grocery">연구 방법과 결과 보기 →</Link>
           </article>
         </div>

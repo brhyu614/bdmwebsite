@@ -16,8 +16,8 @@ const PROJECTS = [
   },
   {
     category: 'AI 수요 예측 · 리테일',
-    title: '온라인 장보기는 상품군으로, 매장 판매는 개별 상품으로',
-    description: '국내 슈퍼마켓의 구매 기록을 분석한 결과, 온라인 주문은 상품군 정보가, 오프라인 매장 판매는 개별 상품 정보가 수요 예측에 더 유용했습니다. 온라인 물량을 배분할 때와 매장별 재고를 정할 때 같은 기준을 쓸 필요는 없다는 결과입니다. Journal of Retailing and Consumer Services 게재.',
+    title: '온라인과 매장에서는 어떤 구매 기록이 매출 예측에 유용할까',
+    description: '국내 슈퍼마켓의 온라인 매출에는 넓은 상품군의 구매 기록이, 매장 매출에는 더 세분된 상품군의 구매 기록이 예측에 유용했습니다. 개별 상품의 판매량을 평가한 결과는 아닙니다. Journal of Retailing and Consumer Services 게재.',
     tags: ['XGBoost+LightGBM', 'SHAP', '품목별 수요 예측', '채널별 전략'],
     link: '/projects/grocery',
     source: 'https://doi.org/10.1016/j.jretconser.2026.104853',

@@ -8,6 +8,15 @@ export interface MediaArticle {
   issue: string
 }
 
+export const LATEST_DBR = {
+  title: 'AI에 의한 ‘보이지 않는 탈락’ 막을 B2B 영업 전략',
+  summary:
+    '기업 구매 담당자가 AI로 공급업체를 찾을 때, 제품이 요구 조건을 충족해도 공개 자료로 확인할 수 없으면 후보에서 빠질 수 있습니다. 공급업체가 어떤 자료를 공개하고 고객사의 검증을 어떻게 도울지 제안합니다.',
+  href: 'https://dbr.donga.com/article/view/1101/article_no/12346/ac/magazine',
+  outlet: '동아비즈니스리뷰',
+  issue: '454호 (2026년 12월 Issue 1)',
+} as const
+
 export const DBR_ARTICLES: MediaArticle[] = [
   {
     title: 'AI가 인용한 브랜드, 광고 클릭 91% 올라 — 제품 페이지에 수치·데이터 명시하면 유리',

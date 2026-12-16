@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import JsonLd from '@/components/JsonLd'
+import { LATEST_DBR } from '@/lib/media'
 
 export const metadata: Metadata = {
-  title: 'Press',
+  title: '임보람 교수의 언론 보도와 DBR 기고',
   description:
     '빅데이터마케팅 랩(BDM Lab) 임보람 교수의 언론 보도와 기고. 동아비즈니스리뷰(DBR) 기고, 대한민국마케팅대상 수상, 연구 보도를 모았습니다.',
   alternates: { canonical: '/press' },
@@ -11,13 +12,14 @@ export const metadata: Metadata = {
 type Item = {
   outlet: string
   title: string
-  date: string
+  date?: string
   summary: string
   url?: string
   issue?: string
 }
 
 const DBR: Item[] = [
+  { outlet: LATEST_DBR.outlet, title: LATEST_DBR.title, issue: LATEST_DBR.issue, summary: LATEST_DBR.summary, url: LATEST_DBR.href },
   {
     outlet: '동아비즈니스리뷰',
     issue: '442호 (2026년 6월 Issue 1)',
@@ -94,7 +96,7 @@ function Card({ item, big = false }: { item: Item; big?: boolean }) {
           {item.outlet}
         </span>
         {item.issue && <span className="font-mono text-[10px] text-muted">{item.issue}</span>}
-        <span className="font-mono text-[10px] text-muted">{item.date}</span>
+        {item.date && <time dateTime={item.date} className="font-mono text-[10px] text-muted">{item.date}</time>}
       </div>
       <h3
         className={`mt-2.5 font-bold leading-snug text-text group-hover:text-accent ${
@@ -115,6 +117,7 @@ export default function PressPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <JsonLd type="person" />
+      <JsonLd type="dbr-collection" data={{ items: DBR }} />
 
       <section className="mx-auto max-w-[720px]">
         <p className="font-mono text-sm uppercase tracking-widest text-accent">Press</p>

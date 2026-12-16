@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import HeroAnimation from '@/components/home/HeroAnimation'
 import HeroRotator from '@/components/home/HeroRotator'
-import { DBR_ARTICLES } from '@/lib/media'
+import { DBR_ARTICLES, LATEST_DBR } from '@/lib/media'
 
 export const metadata: Metadata = {
   title: 'AI 소비자 행동 연구 | 한양대학교 임보람 교수',
@@ -85,10 +85,16 @@ export default function HomePage() {
               </p>
               <h2 className="mt-1 text-2xl font-bold text-text">동아비즈니스리뷰 기고</h2>
             </div>
-            <Link href="/digital-marketing" className="text-sm text-accent hover:underline">
+            <Link href="/press" className="text-sm text-accent hover:underline">
               전체 보기 →
             </Link>
           </div>
+          <p className="mt-6 text-sm leading-relaxed text-subtext">
+            <span className="mr-2 font-mono text-xs text-muted">DBR 454호</span>
+            <a href={LATEST_DBR.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent hover:underline">
+              {LATEST_DBR.title} ↗
+            </a>
+          </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {DBR_ARTICLES.map((a) => (
               <a

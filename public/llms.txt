@@ -78,6 +78,11 @@ Cemri et al. (2025) NeurIPS, Smit et al. (2024) ICML
 - 대학원 합류: https://bigdatamarketinglab.com/join
 - 사이트맵: https://bigdatamarketinglab.com/sitemap.xml
 
+## 동아비즈니스리뷰 기고
+
+- 임보람, [AI에 의한 ‘보이지 않는 탈락’ 막을 B2B 영업 전략](https://dbr.donga.com/article/view/1101/article_no/12346/ac/magazine), 454호 (2026년 12월 Issue 1).
+- [전체 기고 및 언론 보도](https://www.bigdatamarketinglab.com/press)
+
 ## 콘텐츠 시리즈
 
 - **랩 리서치** (`lab-research`) — 연구실이 직접 수행한 연구와 기업 과제 결과

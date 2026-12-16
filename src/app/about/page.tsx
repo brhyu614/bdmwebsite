@@ -3,7 +3,7 @@ import JsonLd from '@/components/JsonLd'
 import { AUTHOR_NAME } from '@/lib/constants'
 
 export const metadata: Metadata = {
-  title: 'About',
+  title: '임보람 교수 | 한양대학교 마케팅',
   description: '한양대학교 임보람 교수의 빅데이터마케팅 랩(Big Data Marketing Lab). AI 예측, 인과분석, 플랫폼 알고리즘 연구.',
   alternates: { canonical: '/about' },
 }

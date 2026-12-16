@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, AUTHOR_NAME, INSTAGRAM_URL, CONTACT_EMAIL } from '@/lib/constants'
 
 interface JsonLdProps {
-  type: 'website' | 'article' | 'person' | 'organization' | 'breadcrumb' | 'faq'
+  type: 'website' | 'article' | 'person' | 'organization' | 'breadcrumb' | 'faq' | 'dbr-collection'
   data?: Record<string, unknown>
 }
 
@@ -34,7 +34,8 @@ function generateSchema(type: string, data?: Record<string, unknown>) {
         author: {
           '@type': 'Person',
           name: AUTHOR_NAME,
-          url: SITE_URL,
+          url: `${SITE_URL}/about`,
+          '@id': `${SITE_URL}/about#boram-lim`,
           affiliation: {
             '@type': 'CollegeOrUniversity',
             name: '한양대학교',
@@ -56,7 +57,9 @@ function generateSchema(type: string, data?: Record<string, unknown>) {
       return {
         '@context': 'https://schema.org',
         '@type': 'Person',
+        '@id': `${SITE_URL}/about#boram-lim`,
         name: AUTHOR_NAME,
+        alternateName: 'Boram Lim',
         jobTitle: '교수',
         affiliation: {
           '@type': 'CollegeOrUniversity',
@@ -74,8 +77,7 @@ function generateSchema(type: string, data?: Record<string, unknown>) {
           alternateName: 'Big Data Marketing Lab',
           url: SITE_URL,
         },
-        url: SITE_URL,
-        sameAs: [INSTAGRAM_URL],
+        url: `${SITE_URL}/about`,
       }
     case 'organization':
       return {
@@ -92,6 +94,27 @@ function generateSchema(type: string, data?: Record<string, unknown>) {
           alternateName: 'Hanyang University',
         },
         sameAs: [INSTAGRAM_URL],
+      }
+    case 'dbr-collection':
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: '임보람 교수의 동아비즈니스리뷰 기고',
+        itemListElement: (data?.items as Array<{ title: string; summary: string; url: string; date?: string }> ?? []).map(
+          (entry, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Article',
+              headline: entry.title,
+              description: entry.summary,
+              url: entry.url,
+              datePublished: entry.date,
+              author: { '@type': 'Person', '@id': `${SITE_URL}/about#boram-lim`, name: AUTHOR_NAME },
+              publisher: { '@type': 'Organization', name: '동아비즈니스리뷰' },
+            },
+          }),
+        ),
       }
     case 'faq':
       return {

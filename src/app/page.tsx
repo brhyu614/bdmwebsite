@@ -81,14 +81,8 @@ export default function HomePage() {
               전체 보기 →
             </Link>
           </div>
-          <p className="mt-6 text-sm leading-relaxed text-subtext">
-            <span className="mr-2 font-mono text-xs text-muted">DBR 454호</span>
-            <a href={LATEST_DBR.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent hover:underline">
-              {LATEST_DBR.title} ↗
-            </a>
-          </p>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {DBR_ARTICLES.map((a) => (
+          <div id="dbr-articles" className="mt-6 grid scroll-mt-24 gap-6 sm:grid-cols-2">
+            {[{ ...LATEST_DBR, issue: 'DBR · 454호' }, ...DBR_ARTICLES].map((a) => (
               <a
                 key={a.href}
                 href={a.href}
@@ -100,8 +94,10 @@ export default function HomePage() {
                   <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden sm:aspect-auto sm:w-40">
                     <Image
                       src={a.image}
-                      alt={a.title}
+                      alt=""
                       fill
+                      unoptimized={a.href === LATEST_DBR.href}
+                      referrerPolicy={a.href === LATEST_DBR.href ? 'no-referrer' : undefined}
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                       sizes="(max-width: 640px) 100vw, 160px"
                     />

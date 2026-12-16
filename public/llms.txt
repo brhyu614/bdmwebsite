@@ -1,9 +1,8 @@
 # 빅데이터마케팅 랩 (Big Data Marketing Lab)
 
-> 한양대학교 경영대학 임보람 교수 연구실. 소비자 행동을 AI와 데이터로 실험하고 예측합니다.
-> LLM 멀티에이전트로 소비자를 복제해 가상 실험을 돌리고, XGBoost로 매출·수요·인구·폐업을 예측합니다.
+> 한양대학교 경영대학 임보람 교수 연구실. 실제 구매 기록을 이용해 유통 환경과 소비자 행동의 관계를 연구하고, 이후 매출과 예측값을 비교합니다.
 
-최종 갱신: 2026-09
+최종 갱신: 2026-12
 
 ## 연구실 정보
 
@@ -14,38 +13,12 @@
 - 연락처: brlim@hanyang.ac.kr, 02-2220-1076
 - 도메인: bigdatamarketinglab.com
 
-## 2대 연구 축
+## 대표 연구 질문
 
-- **LLM 멀티에이전트 모델링** — 실제 구매 기록(현시선호, revealed preference)과 설문 응답(진술선호,
-  stated preference)과 심층 인터뷰를 같은 사람 기준으로 결합해(data fusion) 개인 단위 생성형
-  에이전트(generative agents, Park et al. 2024)를 세웁니다. 가격 인상과 신제품 출시 같은 조건을
-  가상에서 먼저 돌리고, 에이전트의 답은 학습에 쓰지 않은 보류 문항에서 본인의 실제 답과 대조합니다.
-  정확도는 본인의 재검사 일치율(test-retest reliability)을 기준선으로 삼아 보고합니다.
-- **머신러닝 기반 미래 예측** — 매장 매출, 품목 수요, 행정동 인구, 매장 폐업을 예측합니다. 경사부스팅
-  모형(XGBoost, LightGBM)으로 예측하고 SHAP로 변수 기여도를 분해합니다. 고객 생애가치는 Pareto/NBD와
-  BG/NBD 계열 모형으로 추정합니다.
+- [온라인·매장·배송 환경이 바뀌면 소비자는 어떻게 다르게 사는가](https://www.bigdatamarketinglab.com/projects#shopping-behavior): 실제 식료품 구매 기록으로 새벽배송 이용 전후와 첫 반품 이후의 지출을 비교했습니다. [새벽배송 연구](https://www.e-jcr.org/archive/view_article?pid=jcr-29-2-1) · [식료품 반품 연구](https://doi.org/10.1016/j.jretai.2026.08.008).
+- [실제 구매 기록으로 다음 선택을 어디까지 예측할 수 있는가](https://www.bigdatamarketinglab.com/projects#purchase-prediction): 국내 슈퍼마켓에서 온라인과 매장 매출 예측에 유용한 구매 기록의 범위가 달랐습니다. 외식 프랜차이즈 349개 매장에서는 리뷰를 추가했을 때 배달 매출의 예측이 가장 많이 개선됐습니다. 현재 소개하는 결과는 상품군·매장 매출 수준이며, 개인별 구매 예측 성과가 아닙니다. [슈퍼마켓 연구](https://doi.org/10.1016/j.jretconser.2026.104853) · [외식 프랜차이즈 연구](https://doi.org/10.1016/j.jretconser.2026.104817).
 
-## AI의 한계와 사람의 역할
-
-LLM으로 소비자를 대신 조사할 때의 한계는 학술 연구가 반복해 보고했습니다. 모델은 자기 답이 맞는지
-스스로 판정하지 못하고, 사람 사이의 차이를 지우고, 미래 가치를 실제 소비자보다 심하게 깎고, 묻는
-방식에 따라 답이 달라지고, 영어권 밖 소비자를 제대로 복제하지 못하고, 에이전트를 여럿 엮으면
-무너집니다. 이 연구실은 한계가 드러난 자리마다 사람의 판단과 실제 기록을 넣습니다. 질문지와 역할은
-연구자가 직접 설계하고, 판단 근거는 실제 경험자의 심층 인터뷰로 고정하며, 결과는 실제 응답과 대조해
-검증합니다.
-
-참고 연구: Xiong et al. (2024) ICLR, Bisbee et al. (2024) Political Analysis,
-Goli and Singh (2024) Marketing Science, Sclar et al. (2024) ICLR,
-Brucks and Toubia (2025) PLOS ONE, Atari et al. (2023), Lee et al. (2024) Findings of ACL,
-Cemri et al. (2025) NeurIPS, Smit et al. (2024) ICML
-
-## 대표 실적 수치
-
-- 국내 슈퍼마켓 매장별 주간 매출 예측: 온라인은 넓은 상품군, 오프라인은 세분된 상품군의 구매 기록이 유용했습니다. [게재 논문](https://doi.org/10.1016/j.jretconser.2026.104853).
-- 치킨 프랜차이즈 349개 매장 매장식사 채널 매출 예측: 결정계수(R²) 0.96
-- 연예인 IP 협업 매출 예측: 적중률 97.6% (462명, 4,042건 검증)
-- 전국 행정동 3,518개 5년 후 인구 예측 (20년 자료, 461개 변수)
-- 식료품 반품 이후 같은 소매업체 지출 40.1% 증가 (Journal of Retailing 2026)
+[그 밖의 연구 및 기업·기관 과제](https://www.bigdatamarketinglab.com/projects#other-projects)도 별도로 정리했습니다.
 
 ## 대표 논문
 

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import JsonLd from '@/components/JsonLd'
+import { RESEARCH_QUESTIONS } from '@/lib/research-questions'
 
 export const metadata: Metadata = {
-  title: 'Research',
-  description: '빅데이터마케팅 랩(BDM Lab) 연구 영역. 인과분석, AI 예측, LLM 멀티 에이전트 시뮬레이션 기반 마케팅 연구.',
+  title: '연구 분야 | 한양대학교 임보람 교수',
+  description: '구매 기록으로 유통 환경이 소비자 행동과 어떤 관계가 있는지 분석하고, 실제 후속 기록과 대조해 매출 예측을 평가합니다.',
   alternates: { canonical: '/research' },
 }
 
@@ -49,8 +50,16 @@ export default function ResearchPage() {
       <section className="mx-auto max-w-[720px]">
         <p className="font-mono text-sm uppercase tracking-widest text-accent">Research</p>
         <h1 className="mt-3 text-3xl font-bold leading-tight text-text sm:text-4xl">
-          AI 기반 소비자 행동 연구
+          소비자 행동과 유통 데이터 연구
         </h1>
+        <ul className="mt-5 space-y-4">
+          {RESEARCH_QUESTIONS.map((question) => (
+            <li key={question.id}>
+              <a href={`/projects#${question.id}`} className="font-medium text-accent hover:underline">{question.title} →</a>
+              <p className="mt-1 text-sm leading-relaxed text-subtext">{question.summary}</p>
+            </li>
+          ))}
+        </ul>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href="/research/ai"

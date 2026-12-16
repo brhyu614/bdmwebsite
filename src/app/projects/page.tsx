@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { RESEARCH_QUESTIONS, type ResearchCase } from '@/lib/research-questions'
 
 export const metadata: Metadata = {
   title: '연구 프로젝트 | 한양대학교 임보람 교수',
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/projects' },
 }
 
-const PROJECTS = [
+const OTHER_PROJECTS: ResearchCase[] = [
   {
     category: 'AI 매출 예측',
     title: '셀프사진관 협업 상품의 매출은 어떻게 예측할까',
@@ -15,34 +16,11 @@ const PROJECTS = [
     link: '/projects/photoism',
   },
   {
-    category: 'AI 수요 예측 · 리테일',
-    title: '온라인과 매장에서는 어떤 구매 기록이 매출 예측에 유용할까',
-    description: '국내 슈퍼마켓의 온라인 매출에는 넓은 상품군의 구매 기록이, 매장 매출에는 더 세분된 상품군의 구매 기록이 예측에 유용했습니다. 개별 상품의 판매량을 평가한 결과는 아닙니다. Journal of Retailing and Consumer Services 게재.',
-    tags: ['XGBoost+LightGBM', 'SHAP', '품목별 수요 예측', '채널별 전략'],
-    link: '/projects/grocery',
-    source: 'https://doi.org/10.1016/j.jretconser.2026.104853',
-  },
-  {
-    category: 'AI 매출 예측 · 프랜차이즈',
-    title: '배달 매출을 예측할 때 리뷰가 더 유용했다',
-    description: '국내 외식 프랜차이즈 349개 매장의 2021~2023년 주간 매출을 비교했습니다. 고객과 매장의 거리는 매장식사·배달·포장 모두에서 주요 예측 변수였습니다. 리뷰를 추가했을 때 예측이 가장 많이 개선된 채널은 배달이었고, 매장식사에서는 개선이 거의 없었습니다. Journal of Retailing and Consumer Services 게재.',
-    tags: ['XGBoost', '배달 플랫폼', '자기잠식', '리뷰 분석'],
-    link: '/projects/bbq',
-    source: 'https://doi.org/10.1016/j.jretconser.2026.104817',
-  },
-  {
     category: 'AI 예측 · 인구',
     title: '5년 뒤 지역에 누가 살까: 행정동별 인구 예측',
     description: '전국 3,518개 행정동의 인구와 산업·주거 자료를 바탕으로 5년 뒤 인구를 예측했습니다. 전체 인구와 연령대별 인구를 나누어 비교해, 현재 인구가 비슷한 지역도 장기 수요가 달라질 수 있는지 살펴봤습니다.',
     tags: ['XGBoost', 'SHAP', '인구 감소', '상권 리스크'],
     link: '/projects/population',
-  },
-  {
-    category: '인과분석',
-    title: '새벽배송 이후 식료품 지출은 어디서 늘었나',
-    description: '소비자 920명의 구매 기록으로 새벽배송 도입 전후의 지출을 비교했습니다. 같은 브랜드의 오프라인 매장에 가까운 고객과 그렇지 않은 고객을 나눠, 배송 도입 이후 지출 변화가 지역별로 어떻게 달랐는지 살펴봤습니다.',
-    tags: ['이중차분법', '옴니채널', '식료품 리테일'],
-    link: '/articles/2026-02-26-dawn-delivery-effect',
   },
   {
     category: '플랫폼 전략',
@@ -59,12 +37,41 @@ const PROJECTS = [
     link: '/articles/2026-02-25-commerce-membership',
   },
   {
+    category: '디지털 마케팅',
+    title: '소셜미디어 게시물에 어떤 이미지가 쓰이는가',
+    description: '게시물에 나타나는 인물과 사물의 특성을 분류하고, 제품군에 따라 이용자 반응과 어떤 관계가 있는지 비교합니다.',
+    link: '/digital-marketing',
+  },
+  {
     category: 'AI · LLM',
     title: '리뷰를 보여주는 순서가 가게 선택을 바꿀까',
     description: '공개 리뷰를 바탕으로 높은 평점부터 보여주는 경우와 무작위로 보여주는 경우를 모의실험에서 비교했습니다. 이는 노출 순서를 가정한 모의실험으로, 실제 플랫폼의 이용 행동이 바뀌었다는 결과는 아닙니다.',
     tags: ['LLM', '멀티에이전트', '시뮬레이션', '리뷰 정책'],
   },
 ]
+
+function ResearchCard({ project }: { project: ResearchCase }) {
+  return (
+    <article className="overflow-hidden rounded-2xl border border-border bg-surface p-6">
+      <p className="font-mono text-xs font-medium tracking-wider text-accent">{project.category}</p>
+      <h3 className="mt-2 text-lg font-bold text-text">{project.title}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-subtext">{project.description}</p>
+      {project.tags && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {project.tags.map((tag) => (
+            <span key={tag} className="rounded-full bg-surface-alt px-2.5 py-0.5 font-mono text-[10px] text-muted">{tag}</span>
+          ))}
+        </div>
+      )}
+      {(project.link || project.source) && (
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-accent">
+          {project.link && <a href={project.link} className="hover:underline">연구 상세 보기 →</a>}
+          {project.source && <a href={project.source} className="hover:underline">게재 논문 원문 →</a>}
+        </div>
+      )}
+    </article>
+  )
+}
 
 export default function ProjectsPage() {
   return (
@@ -77,12 +84,29 @@ export default function ProjectsPage() {
           소비자 행동과 유통 데이터 연구
         </h1>
         <p className="mt-4 text-base leading-relaxed text-subtext">
-          온라인과 매장에서 소비자의 선택은 어떻게 다를까요? 구매 기록, 점포 매출, 상권 자료를 분석해 상품 수요와 매출을 설명하고, 분석 결과가 어떤 의사결정에 도움이 되는지 살펴봅니다.
+          장보기 방식이 달라질 때 고객의 구매가 어떻게 바뀌는지, 과거 구매 기록이 얼마나 좋은 예측 근거가 되는지 실제 데이터로 살펴봅니다.
         </p>
       </section>
 
+      {RESEARCH_QUESTIONS.map((question) => (
+        <section key={question.id} id={question.id} className="mx-auto mt-12 max-w-[720px] scroll-mt-24">
+          <h2 className="text-xl font-bold text-text">{question.title}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-subtext">{question.summary}</p>
+          <div className="mt-6 space-y-6">
+            {question.studies.map((project) => <ResearchCard key={project.title} project={project} />)}
+          </div>
+        </section>
+      ))}
+
+      <section id="other-projects" className="mx-auto mt-16 max-w-[720px] scroll-mt-24 border-t border-border pt-10">
+        <h2 className="mb-6 text-xl font-bold text-text">그 밖의 연구</h2>
+        <div className="space-y-6">
+          {OTHER_PROJECTS.map((project) => <ResearchCard key={project.title} project={project} />)}
+        </div>
+      </section>
+
       {/* 수행 과제 전체 목록 */}
-      <section className="mx-auto mt-12 max-w-[720px]">
+      <section id="partner-projects" className="mx-auto mt-12 max-w-[720px]">
         <h2 className="text-xl font-bold text-text">기업·기관과 진행한 과제</h2>
         <div className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-sm">
@@ -113,44 +137,6 @@ export default function ProjectsPage() {
               ))}
             </tbody>
           </table>
-        </div>
-      </section>
-
-      {/* Projects — 이미지 전면 */}
-      <section className="mx-auto mt-16 max-w-[720px]">
-        <h2 className="mb-6 text-xl font-bold text-text">연구별 주요 결과</h2>
-        <div className="space-y-10">
-          {PROJECTS.map((project) => (
-            <div key={project.title}>
-              <a href={project.link} className="group block">
-              <div className="overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-accent/40">
-                <div className="p-6">
-                  <p className="font-mono text-xs font-medium uppercase tracking-wider text-accent">
-                    {project.category}
-                  </p>
-                  <h3 className="mt-2 text-lg font-bold text-text group-hover:text-accent transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-subtext">
-                    {project.description}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="rounded-full bg-surface-alt px-2.5 py-0.5 font-mono text-[10px] text-muted">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              </a>
-              {project.source && (
-                <a href={project.source} className="mt-2 inline-block text-sm text-accent hover:underline">
-                  게재 논문 원문
-                </a>
-              )}
-            </div>
-          ))}
         </div>
       </section>
 

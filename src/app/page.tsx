@@ -4,10 +4,11 @@ import Image from 'next/image'
 import HeroAnimation from '@/components/home/HeroAnimation'
 import HeroRotator from '@/components/home/HeroRotator'
 import { DBR_ARTICLES, LATEST_DBR } from '@/lib/media'
+import { RESEARCH_QUESTIONS } from '@/lib/research-questions'
 
 export const metadata: Metadata = {
   title: 'AI 소비자 행동 연구 | 한양대학교 임보람 교수',
-  description: '소비자의 판단을 모형화하는 디지털 트윈, 점포 매출과 수요를 예측하는 머신러닝, 디지털 플랫폼의 추천 알고리즘을 연구합니다.',
+  description: '한양대학교 임보람 교수 연구실. 장보기·새벽배송·반품이 구매 행동과 어떤 관계가 있는지, 실제 구매 기록으로 매출을 어디까지 예측할 수 있는지 연구합니다.',
   alternates: { canonical: '/' },
 }
 
@@ -57,22 +58,15 @@ export default function HomePage() {
       <section id="research" className={wrap + ' scroll-mt-24 py-16'}>
         <h2 className={heading}>주요 연구 프로젝트</h2>
         <div className="mt-8 grid gap-8 lg:grid-cols-2">
-          <article className="border-t-2 border-teal-800 pt-5">
-            <h3 className="text-2xl font-bold">소비자 판단의 개인별 모형화</h3>
-            <p className={detail}>소비자 디지털 트윈은 개인의 경험과 선호를 반영해 그 사람의 판단을 예측하는 모형입니다. 어떤 경험을 알려 주었을 때 새로운 제품에 대한 선택까지 재현할 수 있는지 연구합니다.</p>
-            <p className="mt-5 border-l-2 border-teal-700 pl-4"><strong className="text-3xl">6년</strong><span className="ml-3">구매 기록의 관측 기간</span></p>
-            <Link className={jump} href="/research/digital-twin">디지털 트윈 연구 보기 →</Link>
-          </article>
-          <article className="border-t-2 border-teal-800 pt-5">
-            <h3 className="text-2xl font-bold">온라인과 매장에서는 어떤 구매 기록이 유용할까</h3>
-            <p className={detail}>국내 슈퍼마켓 자료를 분석한 결과, 온라인 매출을 예측할 때는 유제품 같은 넓은 상품군의 구매 기록이, 매장 매출을 예측할 때는 크림치즈 같은 더 세분된 상품군의 구매 기록이 유용했습니다.</p>
-            <Link className={jump} href="/projects/grocery">연구 방법과 결과 보기 →</Link>
-          </article>
+          {RESEARCH_QUESTIONS.map((question) => (
+            <article key={question.id} className="border-t-2 border-teal-800 pt-5">
+              <h3 className="text-2xl font-bold">{question.title}</h3>
+              <p className={detail}>{question.summary}</p>
+              <Link className={jump} href={`/projects#${question.id}`}>관련 연구와 논문 보기 →</Link>
+            </article>
+          ))}
         </div>
-        <div className="mt-12 grid gap-8 border-t border-slate-300 pt-8 lg:grid-cols-2">
-          <article><h3 className="text-xl font-bold">프랜차이즈 상권과 입점 전략</h3><p className={detail}>한문정과의 공동연구에서는 같은 입지에 다른 프랜차이즈 브랜드가 진입하는 상황을 모형으로 비교합니다. 개업 시점의 지역 내 경쟁과 브랜드 성장 추세를 반영해 후보별 예상 매출을 분석합니다.</p></article>
-          <article><h3 className="text-xl font-bold">디지털 마케팅과 소셜미디어 알고리즘</h3><p className={detail}>플랫폼에서 노출되는 콘텐츠의 시각적 특성과 이용자 반응을 분석합니다. 이미지 인식 모형인 ResNet50과 YOLOv8로 게시물 속 얼굴과 객체를 식별하고, 제품군에 따라 얼굴 노출과 이용자 반응의 관계가 어떻게 달라지는지 비교합니다.</p><Link className={jump} href="/digital-marketing">디지털 마케팅 연구 보기 →</Link></article>
-        </div>
+        <Link className={jump} href="/projects#other-projects">다른 연구와 기업·기관 과제 보기 →</Link>
       </section>
       <section className="border-t border-border bg-bg">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
